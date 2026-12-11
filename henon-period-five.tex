@@ -1,0 +1,491 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Nm}{\operatorname{N}}
+
+\title{The quadratic H\'enon map $(x,y)\mapsto(y,x+y^2+c)$ has no rational points of period five}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia
+(BRAG Research Partnership).}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For $c\in\Q$ let $F_c(x,y)=(y,x+y^2+c)$. Ingram conjectured that every rational periodic point of $F_c$ has least
+period $1$, $2$, $3$, $4$, $6$ or $8$, and suggested as a first step to show that no rational point has least period
+five. We prove that for every rational $c$ the map $F_c$ has no rational point of least period five. A five-cycle
+satisfies an algebraic identity between the parameter and the sum of its coordinates, and so gives a rational point,
+other than a Weierstrass point, on the genus-two curve $Y^2=X(X+3)(X^3+4X^2+5X+5)$. A $2$-descent shows that the
+Jacobian of this curve has rank zero, and its only rational points are the three rational Weierstrass points.
+\end{abstract}
+
+\section{Introduction}
+
+For $c\in\Q$ let
+\[
+ F_c(x,y)=(y,\;x+y^2+c).
+\]
+This is the family of quadratic H\'enon maps studied by Ingram; each $F_c$ has Jacobian determinant $-1$. Ingram
+conjectured that a rational periodic point of $F_c$ has period in $\{1,2,3,4,6,8\}$, gave examples of each of these
+periods, and verified the conjecture for every parameter of multiplicative height at most $1000$
+\cite[Conjecture~1.5 and Proposition~1.6]{Ingram}. The conjecture is the analogue for H\'enon maps of the conjecture that no
+quadratic polynomial $z^2+c$ with $c\in\Q$ has a rational cycle of length greater than three \cite[Conjecture~2]{FPS}, and it is Conjecture~3 of the list of open problems on H\'enon maps
+\cite{Berger}. At the end of \cite{Ingram} Ingram proposes, as a first step, to show that the curve
+$\Gamma_5'$ of pairs $(c,P)$ with $P$ of exact period five has no rational points. He notes that the normalization of
+the projective closure of $\Gamma_5'$ has genus $14$ and that it has several quotients, one of which might be
+accessible to the method of Chabauty and Coleman. We carry out this step.
+
+\begin{theorem}\label{main}
+For every $c\in\Q$ the map $F_c$ has no point in $\Q^2$ of least period five.
+\end{theorem}
+
+In words: no rational parameter makes $F_c$ run through five rational points and return. Periods one, two, three and
+four do occur for suitable rational $c$, so five is the smallest period that the conjecture excludes.
+
+The idea of the proof is as follows. A five-cycle is a sequence $x_0,\dots,x_4$ satisfying one quadratic recurrence, and
+the cycles form a curve that is too large to handle directly. Two numbers attached to a cycle do not change when the
+cycle is rotated: the parameter $c$ and the sum $S$ of the coordinates. When the cycle goes off to infinity, the
+coordinates grow like $\pm\sqrt{-c}$, and the pattern of signs determines how $S$ and $c$ behave there. Matching these
+behaviours forces a single polynomial relation between $S$ and $c$, and that relation is a curve of genus two. Its
+rational points can be found exactly, and none of them comes from a cycle.
+
+The model is the work of Flynn, Poonen and Schaefer on $z^2+c$ \cite{FPS}. They showed that $z^2+c$ has no rational
+cycle of length five by passing to the quotient of the period-five curve by the cyclic rotation of the cycle, a curve
+of genus two whose Jacobian has rank one, and they found its rational points by Chabauty's method. For $F_c$ the
+quotient by rotation is again of genus two (Corollary~\ref{toB} and the remark after it), but here the Jacobian has rank zero. A
+$2$-descent in the form of Cassels and Schaefer \cite{Schaefer} together with a computation of the rational torsion
+determines the rational points, and no Chabauty step is needed (Theorem~\ref{points}). The new ingredient is the
+identity of Theorem~\ref{identity}, which relates the parameter of a five-cycle to the sum of its coordinates. We prove
+it by looking at the five-cycle curve near its points at infinity, where the cycle equations can be solved by power
+series.
+
+Ferudun \cite{Ferudun} studies the wider family $(x,y)\mapsto(y,y^2+c-\delta x)$, which contains $F_c$ at $\delta=-1$.
+His computations, which are not proofs, report only Ingram's periods for $\delta=-1$ and a rational five-cycle for
+$\delta=-4$, so Theorem~\ref{main} is special to the value $\delta=-1$. Ferudun \cite{Ferudun}
+constructs rational three-cycles and four-cycles in this family for every rational $\delta\ne0$, and Silveira
+\cite{Silveira} classifies the rational three-cycles for each fixed $\delta\ne0$, finds infinitely many $c$ with one, and constructs rational four-cycles for $\delta=-1$. Each
+shows that Conjecture~4 of \cite{Berger}, as printed, does not hold.
+Kim, Krieger, Postolache and Szeto \cite{KKPS} construct H\'enon maps of every odd degree $d$ with at least $(d-4)^2$
+integral periodic points, and Hsia and Kawaguchi \cite{HK} study the set of periodic parameters in one-parameter
+families of H\'enon maps.
+
+Section~2 writes a periodic orbit as a cyclic sequence. Section~3 proves the identity and maps five-cycles to the curve
+$B$. Section~4 determines the rational points of $B$, and Section~5 combines the two.
+
+\section{Five-cycles as cyclic sequences}
+
+Let $P_0=(x_0,x_1)$ be a periodic point of $F_c$ and put $F_c^i(P_0)=(x_i,x_{i+1})$. Then
+\begin{equation}\label{rec}
+ x_{i+1}-x_{i-1}=x_i^2+c\qquad\text{for all }i,
+\end{equation}
+and the least period of $P_0$ equals the least period of the sequence $(x_i)$. Conversely, an $n$-periodic sequence
+satisfying \eqref{rec} gives the orbit $(x_i,x_{i+1})$ of period $n$. Summing \eqref{rec} over a period of length $n$
+gives
+\begin{equation}\label{sum}
+ \sum_{i=0}^{n-1}x_i^2=-nc .
+\end{equation}
+From now on $n=5$ and indices are taken modulo five. A five-cycle is a solution $(x_0,\dots,x_4,c)\in\C^6$ of
+\eqref{rec}; it is constant when all $x_i$ are equal, and a cycle of least period five is not constant. For a
+five-cycle put
+\[
+ S=\sum_{i=0}^4 x_i,\qquad q=S^2+c .
+\]
+
+\section{An identity for five-cycles}
+
+\begin{theorem}\label{identity}
+Every nonconstant five-cycle over $\C$ satisfies
+\begin{equation}\label{id}
+ 8S^2q(q+6)=9\,(q^3+8q^2+20q+40).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Let $V\subset\mathbb P^5$ be the projective variety with coordinates $[U_0:\cdots:U_4:t]$ defined by
+\[
+ U_i^2-A=t\,(U_{i+1}-U_{i-1})\quad(i\bmod 5),\qquad A=\tfrac15\textstyle\sum_iU_i^2 .
+\]
+On $t\neq0$ the substitution $x_i=U_i/t$, $c=-A/t^2$ turns these equations into \eqref{rec}, and \eqref{sum} shows
+that every five-cycle arises in this way from exactly one point of $V$ with $t=1$. Constant cycles correspond to the
+line $\Delta=\{U_0=\cdots=U_4\}$, which lies in $V$.
+
+The five equations sum to zero, so every irreducible component of $V$ has dimension at least one. At $t=0$ the equations
+say $U_i^2=A$ for every $i$, and $A\ne0$ since not all $U_i$ vanish. So $V\cap\{t=0\}$ consists of the sixteen points
+$\sigma_\epsilon=[\epsilon_0:\cdots:\epsilon_4:0]$ with $\epsilon_i\in\{\pm1\}$, taken up to an overall sign. Since this
+set is finite, every component of $V$ is a curve and meets $\{t=0\}$ at one of these points.
+
+Near $\sigma_\epsilon$ choose homogeneous coordinates with $A=1$ and $U_i\to\epsilon_i$. The equations become
+\[
+ U_i^2=1+t\,(U_{i+1}-U_{i-1})\qquad(i\bmod5)
+\]
+(their sum gives back $A=1$). Their Jacobian matrix in $(U_0,\dots,U_4)$ at $t=0$ is diagonal with entries
+$2\epsilon_i\ne0$, so by the implicit function theorem $V$ is, near $\sigma_\epsilon$, a single smooth analytic branch
+$U_i=U_i(t)$, $U_i(0)=\epsilon_i$. Writing $U_i(t)=\sum_{j\ge0}b_{i,j}t^j$ with $b_{i,0}=\epsilon_i$, the coefficients are
+determined by
+\begin{equation}\label{coef}
+ b_{i,j}=\frac{1}{2\epsilon_i}\Bigl(b_{i+1,j-1}-b_{i-1,j-1}-\sum_{h=1}^{j-1}b_{i,h}\,b_{i,j-h}\Bigr)\qquad(j\ge1).
+\end{equation}
+The point $\sigma_{(1,1,1,1,1)}$ lies on $\Delta$, which is smooth there, so no other component passes through it. Hence
+every component other than $\Delta$ meets $\{t=0\}$ at a point $\sigma_\epsilon$ with $\epsilon$ not constant. Up to overall
+sign and cyclic rotation there are three such patterns: one entry differs from the other four, two adjacent entries
+differ, or two nonadjacent entries differ; each accounts for five of the fifteen points. We use the representatives
+$(-1,1,1,1,1)$, $(-1,-1,1,1,1)$ and $(-1,1,-1,1,1)$; by rotation the other points of each pattern give the same
+series.
+
+These three representatives are invariant under the reversals $i\mapsto r-i$ of the indices with $r=0$, $1$ and $2$
+respectively. Reversing the indices replaces $t$ by $-t$ in the equations, so by uniqueness of the branch,
+$U_{r-i}(-t)=U_i(t)$. Hence $\Sigma(t)=\sum_iU_i(t)$ is an even function of $t$. On the branch,
+\[
+ S=\Sigma(t)/t,\qquad c=-1/t^2,\qquad q=\bigl(\Sigma(t)^2-1\bigr)/t^2,
+\]
+so $S^2$, $c$ and $q$ are even Laurent series in $t$. Solving \eqref{coef} gives the following values of
+$\sum_ib_{i,j}$:
+\[
+\begin{array}{c|rrrrrrr}
+ j&0&1&2&3&4&5&6\\\hline
+ \text{one entry differs}&3&0&-3&0&-3&0&-99/16\\
+ \text{two adjacent entries}&1&0&0&0&15/4&0&75/8\\
+ \text{two nonadjacent entries}&1&0&-3&0&-15/4&0&-177/16
+\end{array}
+\]
+For the first pattern
+\[
+ q=8t^{-2}-18-9t^2-\tfrac{153}{8}t^4+O(t^6),\qquad S^2=q+t^{-2},
+\]
+and substituting into $H=8S^2q(q+6)-9(q^3+8q^2+20q+40)$ shows that the coefficients of $t^{-6},t^{-4},t^{-2},t^0$ in $H$
+vanish. Since $H$ is even, $H=O(t^2)$ on this branch. For the second pattern $q=\tfrac{15}{2}t^2+O(t^4)$ and
+$S^2=t^{-2}+O(1)$, so both sides of \eqref{id} tend to $8\cdot\tfrac{15}{2}\cdot6=360=9\cdot40$. For the third pattern
+$q=-6+\tfrac32t^2+O(t^4)$ and $S^2=t^{-2}+O(1)$, so both sides tend to $8\cdot(-6)\cdot\tfrac32=-72=9\cdot(-8)$.
+
+Let $V'$ be a component of $V$ other than $\Delta$ and $\tilde V'$ its normalization, a compact Riemann surface. The function
+$H$ pulls back to a meromorphic function on $\tilde V'$. It has no pole over $\{t\ne0\}$, where $S$ and $c$ are
+polynomials in the affine coordinates, and it has no pole at the points over $\{t=0\}$ by the expansions above; at
+each of them it vanishes. So $H$ is constant on $\tilde V'$ and equal to zero. A nonconstant five-cycle lies on some
+component other than $\Delta$, which proves \eqref{id}.
+\end{proof}
+
+The coefficients in the table and the Laurent expansions are checked in exact rational arithmetic by the script
+described at the end of the paper.
+
+\begin{remark}\label{second}
+Theorem~\ref{identity} also has a proof by ideal membership. Let $H=8S^2q(q+6)-9(q^3+8q^2+20q+40)$, a polynomial in
+$x_0,\dots,x_4,c$ with integer coefficients. Rewrite every occurrence of $x_i^2$ as $x_{i+1}-x_{i-1}-c$; each step
+lowers the degree in the $x_i$ and does not change the value at a five-cycle. Starting from $(x_1-x_0)H$, which has
+$518$ monomials, the rewriting ends at $0$. So $(x_1-x_0)H$ vanishes on every five-cycle, and since $H$ and the cycle
+equations are invariant under rotation, so does $(x_{i+1}-x_i)H$ for every $i$. A nonconstant cycle has $x_{i+1}\ne x_i$
+for some $i$, so $H=0$ there. The factor $x_1-x_0$ is needed: at the constant cycle $x_i=0$, $c=0$ one has $H=-360$.
+The script performs this reduction.
+\end{remark}
+
+\begin{corollary}\label{toB}
+Let $B$ be the smooth projective genus-two curve with affine model
+\begin{equation}\label{B}
+ Y^2=f(X)=X(X+3)(X^3+4X^2+5X+5).
+\end{equation}
+A rational cycle of least period five gives the rational point
+\[
+ X=\frac q2,\qquad Y=\frac{q(q+6)S}{6}
+\]
+of $B$, and $Y\ne0$.
+\end{corollary}
+
+\begin{proof}
+At $q=0$ the right side of \eqref{id} is $360$ and at $q=-6$ it is $-72$, so $q(q+6)\ne0$ and
+$S^2=9(q^3+8q^2+20q+40)/(8q(q+6))$. Then
+\[
+ Y^2=\frac{q^2(q+6)^2S^2}{36}=\frac{q(q+6)(q^3+8q^2+20q+40)}{32}=f(q/2).
+\]
+If $Y=0$ then $S=0$ and $q$ is a rational root of $q^3+8q^2+20q+40$; this cubic has no root modulo $7$. The polynomial
+$f$ is squarefree (its discriminant is $-3^3\cdot5^3\cdot17$), so $B$ has genus two.
+\end{proof}
+
+\begin{remark}
+The map $(x_i,c)\mapsto(X,Y)$ is invariant under rotation of the indices. On the union of the components other than
+$\Delta$ the function $q$ has a double pole at each of the five points of the first pattern and no other pole, so it has
+degree ten, while $X$ has degree two on $B$. The map therefore has degree five, and its general fibre is one rotation
+orbit: $B$ is the quotient of the five-cycle curve by rotation. The proof of Theorem~\ref{main} does not use this.
+\end{remark}
+
+\section{The rational points of $B$}
+
+\begin{theorem}\label{points}
+The Jacobian $J$ of $B$ has Mordell--Weil rank zero and $J(\Q)\cong(\Z/2\Z)^2$. The rational points of $B$ are
+$\infty$, $(0,0)$ and $(-3,0)$.
+\end{theorem}
+
+Write $g(T)=T^3+4T^2+5T+5$, so $f=T(T+3)g$. Let $\theta$ be a root of $g$, $k=\Q(\theta)$ and
+\[
+ L=\Q[T]/(f)\cong\Q\times\Q\times k,
+\]
+the three factors corresponding to the roots $0$, $-3$ and $\theta$. For a field $F\supseteq\Q$ put
+$L_F=L\otimes_\Q F$.
+
+\subsection*{The field $k$}
+The cubic $g$ has no root modulo $2$ or $7$, so it is irreducible over $\Q$, and over $\Q_2$, where $k_2=k\otimes\Q_2$
+is the unramified cubic extension. Its discriminant is $-255=-3\cdot5\cdot17$, which is squarefree, so
+$\mathcal O_k=\Z[\theta]$; $k$ has one real and one pair of complex embeddings, and the real root of $g$ lies in
+$(-3,-2)$. The Minkowski bound is $\tfrac4\pi\cdot\tfrac{3!}{3^3}\sqrt{255}<4.52$. No prime of $k$ above $2$ has norm at
+most $4$, because $g$ is irreducible modulo $2$. Modulo $3$, $g\equiv(T+1)^2(T-1)$, and the two primes above $3$ are
+generated by $\theta+1$ and $\theta+2$, each of norm $-3$. So $k$ has class number one. Modulo $5$, $g\equiv T^2(T-1)$,
+and the ramified prime above $5$ is generated by $-\theta$, of norm $5$. Modulo $17$, $g\equiv(T-4)^2(T-5)$. Put
+$\eta=\theta+3$. Its norm is $-g(-3)=1$, so $\eta$ is a unit, and it lies in $(0,1)$ under the real embedding. We show
+below that $\eta$ is not a square in $k_2$; as $-\eta$ is negative at the real place, neither $\eta$ nor $-\eta$ is a
+square in $k$. Since the unit group has rank one, the units of $k$ modulo squares are generated by $-1$ and $\eta$.
+
+\subsection*{Two-torsion and the descent map}
+For $f$ of odd degree the rational $2$-torsion $J(F)[2]$ has dimension $r-1$ over $\F_2$, where $r$ is the number of
+irreducible factors of $f$ over $F$ \cite{Schaefer}. Over $\Q$ and over $\Q_2$ this gives $J(\Q)[2]=J(\Q_2)[2]\cong(\Z/2\Z)^2$, generated
+by $T_0=[(0,0)-\infty]$ and $T_{-3}=[(-3,0)-\infty]$.
+
+For $F=\Q$ or a completion of $\Q$ there is an injective homomorphism
+\[
+ \delta_F:\;J(F)/2J(F)\to\ker\Bigl(\Nm:L_F^\times/L_F^{\times2}\to F^\times/F^{\times2}\Bigr),
+\]
+the map $x-T$ of Cassels, which Schaefer identified with the Kummer map of Galois cohomology for every hyperelliptic
+curve of odd degree \cite{Schaefer}; see also \cite[Section~5]{FPS} and \cite{Stoll}. It sends the class of a divisor
+$\sum n_PP$ of degree zero whose support avoids the Weierstrass points and $\infty$ to $\prod_P(X(P)-T)^{n_P}$, a norm
+from the residue field of each closed point, and it is compatible with restriction from $\Q$ to $\Q_p$. For a rational
+root $a$ of $f$ the class $[(a,0)-\infty]$ goes to the element whose component at a root $\alpha\ne a$ is $a-\alpha$ and
+whose component at $a$ is $f'(a)$. With $f'(0)=15$ and $f'(-3)=3$ this gives, in the coordinates of
+$\Q\times\Q\times k$,
+\[
+ \delta(T_0)=(15,\;3,\;-\theta),\qquad \delta(T_{-3})=(-3,\;3,\;-3-\theta)=(-3,\;3,\;-\eta).
+\]
+
+\subsection*{Where the global image can lie}
+Let $D=\sum n_PP$ be a rational divisor representing a class in $J(\Q)$ with support avoiding the Weierstrass points,
+and write $\delta(D)=(a,b,h)$. Fix a prime $p$ and look at a closed point $P$ of $B$ over $\Q_p$, with residue field
+$E$ and $x=X(P)\in E$, and at the factorization $f=\prod_jf_j$ into monic irreducible factors over $\Q_p$.
+
+If $v_E(x)<0$ then every root difference $x-\alpha$ has valuation $v_E(x)$, and $5v_E(x)=v_E(f(x))=2v_E(Y(P))$ is even.
+If $v_E(x)\ge0$ and $p\nmid\operatorname{disc}(f)$, the roots of $f$ have distinct reductions in an unramified extension,
+so at most one root difference has positive valuation, and that valuation is even because $f(x)$ is a square. In both
+cases every component of the norm $(x-T)$ has even valuation. As $\operatorname{disc}(f)=-3^3\cdot5^3\cdot17$ is odd,
+this applies at $p=2$ as well.
+
+At $p\in\{3,5,17\}$ each factor field $\Q_p[T]/(f_j)$ has residue field $\F_p$, and the roots of each $f_j$ have a common
+reduction: the simple residue root of $g$ lifts to a root in $\Q_p$, and the double residue root of $g$ carries a
+ramified quadratic factor. Group the factors $f_j$ by the reduction of their roots. For integral $x$ at most one group
+has a factor with $f_j(x)$ a nonunit, and in that group $\sum_jv_E(f_j(x))=v_E(f(x))$ is even. The valuation of the
+$j$-th component, normalized in $\Q_p[T]/(f_j)$, is $f_Ev_E(f_j(x))$, where $f_E$ is the residue degree of $E$, so the
+sum of the component valuations within each group is even. The groups with more than one factor are $\{T,\,T+3\}$ at
+$3$ (roots $0$ and $-3$) and, at $5$, the factor $T$ together with the ramified quadratic factor of $g$ at the residue
+root $0$. Every other group consists of one factor.
+
+These parities are preserved under products over the support of $D$. With class number one this gives, as square
+classes,
+\[
+ a=(-1)^{i}3^{j}5^{\ell},\qquad b=\pm3^{j},\qquad h=(-1)^{i'}(-\theta)^{\ell}\eta^{m}
+\]
+with $i,i',j,\ell,m\in\{0,1\}$. At the real place $f(x)<0$ for $x<-3$, so a real point has $x>-3$ and the second
+component $x+3$ is positive; norms from complex points are positive. So $b=3^j$. The norm condition requires
+$ab\Nm(h)=(-1)^{i+i'}3^{2j}5^{2\ell}$ to be a square, so $i=i'$. Thus $\delta(J(\Q))$ lies in the span of
+\[
+ u=(-1,1,-1),\quad v=(3,3,1),\quad w=(5,1,-\theta),\quad z=(1,1,\eta).
+\]
+Since $\delta(T_0)=vw$ and $\delta(T_{-3})=uvz$, it remains to decide which of the classes $v$, $z$, $vz$ lies in the
+image, and this is settled at $p=2$.
+
+\subsection*{The local image at two}
+The group $J(\Q_2)$ contains a subgroup of finite index isomorphic to $\Z_2^2$ \cite{Mattuck}, so
+$\dim_{\F_2}J(\Q_2)/2J(\Q_2)=2+\dim J(\Q_2)[2]=4$. Four elements of $\delta_{\Q_2}(J(\Q_2))$ are $\delta(T_0)$,
+$\delta(T_{-3})$ and the images $d_{25}=(25,28,25-\theta)$ and $d_{28}=(28,31,28-\theta)$ of $[P-\infty]$ for points
+$P$ with $X=25$ and $X=28$. These points exist over $\Q_2$: $f(25)=4\cdot3194625$ and $f(28)=4\cdot5475561$, and both odd
+parts are $1$ modulo $8$. All components of these elements have even $2$-adic valuation; write the first two components,
+after removing the even power of two, as odd residues modulo $8$:
+\[
+\begin{array}{c|cc}
+ &a&b\\\hline
+ \delta(T_0)&7&3\\
+ \delta(T_{-3})&5&3\\
+ d_{25}&1&7\\
+ d_{28}&7&7
+\end{array}
+\]
+These four pairs are independent in $(\Z/8\Z)^\times\times(\Z/8\Z)^\times\cong(\Z/2\Z)^4$, so the four elements span
+$\delta_{\Q_2}(J(\Q_2))$ and an element of the local image is determined by its first two components.
+
+The classes $z$, $v$, $vz$ have first two components $(1,1)$, $(3,3)$, $(3,3)$. The local class over $(1,1)$ is the
+identity, and the local class over $(3,3)$ is $\delta(T_{-3})\,d_{25}\,d_{28}$, whose third component is
+$\rho=(-3-\theta)(25-\theta)(28-\theta)$. So $z$, $v$, $vz$ lie in the local image only if $\eta$, $\rho$, $\eta\rho$,
+respectively, are squares in $k_2$. These are units, as $\Nm(\eta)=1$, $\Nm(-3-\theta)=g(-3)=-1$, $\Nm(25-\theta)=g(25)$
+and $\Nm(28-\theta)=g(28)$ are odd. A unit square in $\Z_2[\theta]$ is a square modulo $4$, and squaring modulo $4$
+depends only on the residue modulo $2$; so the unit squares modulo $4$ are the squares of the seven nonzero binary
+combinations of $1,\theta,\theta^2$, reduced with $g(\theta)=0$:
+\[
+ 1,\quad \theta^2,\quad 2+\theta,\quad 1+2\theta+\theta^2,\quad 1+3\theta+\theta^2,\quad 3\theta+3\theta^2,\quad
+ 3+3\theta+2\theta^2 .
+\]
+Modulo $4$, $\eta\equiv3+\theta$, $\rho\equiv1+2\theta^2$ and $\eta\rho\equiv1+3\theta+2\theta^2$, none of which is in
+the list. Hence $\delta(J(\Q))$ is spanned by $\delta(T_0)$ and $\delta(T_{-3})$, which are independent.
+
+\subsection*{Rank and torsion}
+Since $\delta$ is injective, $J(\Q)/2J(\Q)$ has dimension two, which equals $\dim J(\Q)[2]$; so the rank of $J(\Q)$ is
+zero. The prime-to-$p$ part of $J(\Q)_{\rm tors}$ injects into $J(\F_p)$ for each odd prime $p$ of good reduction
+\cite[Appendix]{Katz}. With $N_1=\#B(\F_p)$ and $N_2=\#B(\F_{p^2})$ one has $\#J(\F_p)=(N_1^2+N_2)/2-p$, which is the
+value at $T=1$ of the numerator $1+a_1T+a_2T^2+pa_1T^3+p^2T^4$ of the zeta function, with $a_1=N_1-p-1$ and
+$a_2=(N_2-p^2-1+a_1^2)/2$. Counting points gives
+\[
+\begin{array}{c|rrr}
+ p&N_1&N_2&\#J(\F_p)\\\hline
+ 7&9&45&56=2^3\cdot7\\
+ 11&19&125&232=2^3\cdot29\\
+ 19&17&365&308=2^2\cdot7\cdot11
+\end{array}
+\]
+so $\#J(\Q)_{\rm tors}$ divides $4$, and $J(\Q)=J(\Q)[2]=\{0,T_0,T_{-3},T_0+T_{-3}\}$.
+
+\subsection*{The rational points}
+The map $B(\Q)\to J(\Q)$, $P\mapsto[P-\infty]$, is injective, since a linear equivalence between two distinct points
+would make $B$ rational. The points $\infty$, $(0,0)$, $(-3,0)$ map to $0$, $T_0$, $T_{-3}$. If $[P-\infty]=T_0+T_{-3}$
+then $P+\infty\sim(0,0)+(-3,0)$. The divisor $(0,0)+(-3,0)$ is not a fibre of the hyperelliptic map, so it is not
+canonical and by Riemann--Roch it is the only effective divisor in its class; it is not $P+\infty$. This proves
+Theorem~\ref{points}.
+
+\section{Proof of Theorem~\ref{main}}
+A rational point of least period five gives a rational nonconstant five-cycle, hence by Corollary~\ref{toB} a rational
+affine point of $B$ with $Y\ne0$. By Theorem~\ref{points} there is none.
+
+\section{Open problems}
+\begin{enumerate}
+\item \emph{Period seven.} The next period excluded by Ingram's conjecture is seven. The proof of
+Theorem~\ref{identity} uses only the expansions at infinity, which exist for every odd period, but for period seven no
+relation analogous to \eqref{id} is known, and neither the genus of the quotient by rotation nor the rank of its
+Jacobian has been determined. Without such a relation the method stops before the descent.
+\item \emph{Other values of $\delta$.} For the family $(x,y)\mapsto(y,y^2+c-\delta x)$, which $\delta$ admit a rational point of
+period five? Computations in \cite{Ferudun} report one at $\delta=-4$. The identity \eqref{id} and the curve $B$ are
+specific to $\delta=-1$; for another $\delta$ one needs the corresponding relation on the rotation quotient and a
+separate determination of its rational points.
+\item \emph{Number fields.} Over a number field $K$ the same argument maps a $K$-rational five-cycle to a $K$-point of
+$B$, but Theorem~\ref{points} is a statement over $\Q$, and $B$ has infinitely many points defined over quadratic
+fields (take any rational $X$). Which of them lift to five-cycles over their field of definition? By the remark after
+Corollary~\ref{toB} the fibre over a general point of $B$ is one rotation orbit, and the question is whether its points
+are defined over the same field.
+\item \emph{Higher degree.} For $(x,y)\mapsto(y,x+y^d+c)$ with $d\ge3$ the cycle equations still have a parameter and a
+rotation-invariant coordinate sum, but the expansions at infinity change with $d$, and we do not know an analogue of
+\eqref{id} or of the curve $B$.
+\item \emph{Uniform bounds.} Ingram's conjecture would follow from a bound on the period of rational cycles that is
+uniform in $c$, and no such bound is known. The method here treats one period at a time, since each period needs its own
+quotient curve and its own determination of rational points.
+\end{enumerate}
+
+\section*{Code and data availability}
+No computation beyond the ones displayed is needed for the proof. The script \texttt{check\_period5.py} uses Python~3, its
+standard library and exact rational arithmetic. It recomputes the power series and Laurent coefficients in the proof of
+Theorem~\ref{identity}, carries out the reduction of Remark~\ref{second}, and checks the algebra of
+Corollary~\ref{toB}. It also recomputes the discriminants, factorizations
+and norms used in Section~4, the Minkowski bound, the point counts, the unit squares modulo $4$ and the local data at
+$2$. Its output is \texttt{CHECK.log}. Both are distributed with the source files. The work used Math
+Brain~\cite{MathBrainRepo}.
+
+\section*{Acknowledgments}
+This work was done by multiple AI agents, Claude (Anthropic) and Codex (OpenAI), connected to Math
+Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain
+paper~\cite{MathBrainPaper}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs,
+by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia
+through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its
+education credits program (credit 530550103).
+
+\begin{thebibliography}{99}
+
+\bibitem{Berger}
+J.~X.~de~H\'enon, \emph{H\'enon maps: a list of open problems}, Arnold Math.\ J.\ \textbf{10} (2024), 585--620.
+\url{https://doi.org/10.1007/s40598-024-00252-x}; arXiv:2312.03907, contributions by P.~Berger, E.~Bedford, F.~Bianchi,
+X.~Buff, S.~Crovisier, T.-C.~Dinh, R.~Dujardin, C.~Favre, T.~Firsova, P.~Ingram, Y.~Ishii, L.~Palmisano, E.~Pujals,
+J.~Raissy, S.~\v{S}timac and G.~Vigny. Statement numbers refer to the arXiv version.
+
+\bibitem{Ferudun}
+A.~Ferudun, \emph{Quadratic H\'enon maps over $\mathbb Q$ with rational cycles of length three and four for every
+Jacobian}, preprint AMR-152-0049, 2026. \url{https://eulersolve.org/papers/amr-152-0049/}
+
+\bibitem{FPS}
+E.~V.~Flynn, B.~Poonen and E.~F.~Schaefer, \emph{Cycles of quadratic polynomials and rational points on a genus-$2$
+curve}, Duke Math.\ J.\ \textbf{90} (1997), 435--463. \url{https://doi.org/10.1215/S0012-7094-97-09011-6}
+
+\bibitem{HK}
+L.-C.~Hsia and S.~Kawaguchi, \emph{Heights and periodic points for one-parameter families of H\'enon maps}, preprint,
+arXiv:1810.03841, 2018. \url{https://arxiv.org/abs/1810.03841}
+
+\bibitem{Ingram}
+P.~Ingram, \emph{Canonical heights for H\'enon maps}, Proc.\ Lond.\ Math.\ Soc.\ (3) \textbf{108} (2014), 780--808.
+\url{https://doi.org/10.1112/plms/pdt026}; arXiv:1111.3609. Statement numbers refer to the arXiv version.
+
+\bibitem{Katz}
+N.~M.~Katz, \emph{Galois properties of torsion points on abelian varieties}, Invent.\ Math.\ \textbf{62} (1981),
+481--502. \url{https://doi.org/10.1007/BF01394256}
+
+\bibitem{KKPS}
+H.~Kim, H.~Krieger, M.-I.~Postolache and V.~Szeto, \emph{H\'enon maps with many rational periodic points}, preprint,
+arXiv:2412.01668, 2024. \url{https://arxiv.org/abs/2412.01668}
+
+\bibitem{Mattuck}
+A.~Mattuck, \emph{Abelian varieties over $p$-adic ground fields}, Ann.\ of Math.\ (2) \textbf{62} (1955), 92--119.
+\url{https://doi.org/10.2307/2007101}
+
+\bibitem{Schaefer}
+E.~F.~Schaefer, \emph{$2$-descent on the Jacobians of hyperelliptic curves}, J.\ Number Theory \textbf{51} (1995),
+219--232. \url{https://doi.org/10.1006/jnth.1995.1044}
+
+\bibitem{Silveira}
+G.~de~Azevedo~Silveira, \emph{Rational cycles of periods three and four for quadratic H\'enon maps}, preprint, Zenodo,
+2026. \url{https://doi.org/10.5281/zenodo.18827737}
+
+\bibitem{Stoll}
+M.~Stoll, \emph{Implementing $2$-descent for Jacobians of hyperelliptic curves}, Acta Arith.\ \textbf{98} (2001),
+245--277. \url{https://doi.org/10.4064/aa98-3-4}
+
+\bibitem{MathBrainRepo}
+Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+
+\bibitem{MathBrainPaper}
+Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, October 2026.
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}
+
+\bibitem{BrainFramework}
+Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+
+\end{thebibliography}
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics; the author chose the
+project and its list of problems, from which the period-five case of Conjecture~1.5 of \cite{Ingram} was taken. Four
+AI sessions worked on it. Two OpenAI Codex sessions (model gpt-6.2-sol) wrote and refereed the
+proof. The first, run at high reasoning effort, gave the identity \eqref{id}, the curve \eqref{B} and the $2$-descent. The second refereed it;
+it rederived the descent and the point counts and gave the ideal-membership
+proof of Remark~\ref{second}. Two Claude Opus 5.5 (Anthropic) sessions then checked the proof. One verified the
+identity numerically on complex five-cycles and recomputed the descent at $2$, the torsion and the determination of
+the rational points. The other recomputed the power series, the Laurent coefficients, the reduction of
+Remark~\ref{second} and the local data in exact arithmetic with its own code. It also checked the literature and wrote
+the present text, the script \texttt{check\_period5.py} and the open problems. No proof assistant was used. The method of passing to the quotient by rotation and determining
+its rational points follows Flynn, Poonen and Schaefer \cite{FPS}; the descent map is due to Cassels and Schaefer
+\cite{Schaefer}; the conjecture and the suggestion to study the period-five curve are Ingram's \cite{Ingram}. The new
+parts are the identity \eqref{id} with its proof, and the descent and torsion computation for the curve \eqref{B}. The
+human author directed and authorized the final release of this paper, stands behind every mathematical claim, citation
+and any remaining error, and assumes full and sole scholarly responsibility.
+
+\end{document}

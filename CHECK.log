@@ -1,0 +1,45 @@
+one negative eps (-1, 1, 1, 1, 1)
+  coefficient sums j=0..6: ['3', '0', '-3', '0', '-3', '0', '-99/16']
+  q = (8)t^-2 + (-18)t^0 + (-9)t^2 + (-153/8)t^4
+  f coefficients t^-6..t^0: ['0', '0', '0', '0', '0', '0', '0']
+two adjacent eps (-1, -1, 1, 1, 1)
+  coefficient sums j=0..6: ['1', '0', '0', '0', '15/4', '0', '75/8']
+  q = (15/2)t^2 + (75/4)t^4
+  f coefficients t^-6..t^0: ['0', '0', '0', '0', '0', '0', '0']
+  limits at t=0: lhs 360 rhs 360
+two nonadjacent eps (-1, 1, -1, 1, 1)
+  coefficient sums j=0..6: ['1', '0', '-3', '0', '-15/4', '0', '-177/16']
+  q = (-6)t^0 + (3/2)t^2 + (3/8)t^4
+  f coefficients t^-6..t^0: ['0', '0', '0', '0', '0', '0', '0']
+  limits at t=0: lhs -72 rhs -72
+f(X) = [Fraction(0, 1), Fraction(15, 1), Fraction(20, 1), Fraction(17, 1), Fraction(7, 1), Fraction(1, 1)] ; Y^2 = f(X) identity: ok (coefficients)
+q = 0 and q = -6 excluded by (1): ok
+q^3+8q^2+20q+40 has no root mod 7: ok
+p=7 N1=9 N2=45 #J=56
+p=11 N1=19 N2=125 #J=232
+p=19 N1=17 N2=365 #J=308
+gcd of #J(F_p): 4
+unit squares mod 4 (coefficients of 1, theta, theta^2): [(0, 0, 1), (0, 3, 3), (1, 0, 0), (1, 2, 1), (1, 3, 1), (2, 1, 0), (3, 3, 2)]
+  eta mod 4 = (3, 1, 0), square: False
+  rho mod 4 = (1, 0, 2), square: False
+  eta*rho mod 4 = (1, 3, 2), square: False
+X=25 f(X)=12778500 v2=2 odd part mod 8=1
+X=28 f(X)=21902244 v2=2 odd part mod 8=1
+  d0 projects to (7, 3)
+  d-3 projects to (5, 3)
+  d25 projects to (1, 7)
+  d28 projects to (7, 7)
+rank of the local projections: 4
+disc g = -255  disc f = -57375
+g has no root mod 2 or mod 7, so it is irreducible over Q and over Q_2: ok
+  g mod 3: roots [1, 2], double roots [2]
+  g mod 5: roots [0, 1], double roots [0]
+  g mod 17: roots [4, 5], double roots [4]
+roots of f mod 3: [0, 1, 2]  mod 5: [0, 1, 2]  mod 17: [0, 4, 5, 14]
+N(theta+1) = -3  N(theta+2) = -3  N(-theta) = 5  N(eta)=N(theta+3) = 1
+N(25-theta) = 18255  N(28-theta) = 25233  (odd, so these are 2-adic units)
+Minkowski bound 4.5182
+f'(0) = 15  f'(-3) = 3  so d0 = (15, 3, -theta), d_-3 = (-3, 3, -3-theta)
+(x1-x0)*H: 518 monomials, 1118 rewriting steps, 0 terms left
+control: H alone leaves 44 terms (nonzero, as it must)
+ALL CHECKS PASSED
