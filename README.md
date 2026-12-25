@@ -1,5 +1,7 @@
 # The quadratic Hénon map (x,y) ↦ (y, x+y²+c) has no rational points of period five
 
+Zenodo: [doi:10.5281/zenodo.25627162](https://doi.org/10.5281/zenodo.25627162) (all versions).
+
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25103502.svg)](https://doi.org/10.5281/zenodo.25103502)
 
 Yitzchak Shmalo, December 2026.
