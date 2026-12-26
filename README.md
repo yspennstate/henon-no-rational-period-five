@@ -15,7 +15,7 @@ For c ∈ ℚ let F_c(x,y) = (y, x+y²+c). Ingram conjectured that every rationa
 
 ## Files
 
-- `henon-period-five.tex`, `henon-period-five.pdf`: the paper.
+- `henon-period-five.tex`, [`henon-period-five.pdf`](henon-period-five.pdf): the paper.
 - `check_period5.py`: exact-arithmetic checks of every computation used in the proof (Python 3, standard library only).
 - `CHECK.log`: its output.
 
